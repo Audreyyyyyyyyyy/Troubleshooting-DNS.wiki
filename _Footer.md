@@ -1,1 +1,1 @@
-j'ai utilisé [Reverso(https://www.reverso.net/orthographe/correcteur-francais/)]pour reformuler quelques phrases
+j'ai utilisé [(Reverso)(https://www.reverso.net/orthographe/correcteur-francais/)]pour reformuler quelques phrases
