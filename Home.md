@@ -24,10 +24,13 @@ Tout d'abord, il faut tester si le pc de la direction et de l'atelier ont chacun
 
 <img width="796" height="569" alt="image" src="https://github.com/user-attachments/assets/5197cec3-c723-4240-9dfe-1bd88c5116d8" />
 
+
 Ensuite, j'ai essayé de faire un ping 8.8.8.8 à partir d'un PC client, le ping est réussi, je constate donc que le problème ne vient pas du serveur DHCP.
 Lorsque je tente de faire un ping sur www.google.be ou www.woodytoys.lab, le ping échoue, ce qui indique que le problème est dû au résolveur DNS.
 
+
 J'ai utilisé wireshark 
+
 <img width="1875" height="759" alt="image" src="https://github.com/user-attachments/assets/cd115b96-5015-4891-b57d-cd1ab2a1c408" />
 
 On peut bien constater qu'au numéro de trame 6, il est marqué que la connexion avec "www.google.com" est refusée.
@@ -38,6 +41,7 @@ Avant de consulter le fichier named.conf, j’ai d’abord exécuté un ps -A af
 
 
 ### Liste des outils :
+
  * Wireshark
  * ip a
  * dig
@@ -54,6 +58,7 @@ Après avoir bien analysé la configuration du résolveur DNS, j'ai remarqué qu
 
 <img width="828" height="578" alt="image" src="https://github.com/user-attachments/assets/09870e25-b34f-43b2-9abd-28ef33101569" />
 <img width="818" height="572" alt="image" src="https://github.com/user-attachments/assets/19e3f596-3364-4fd6-b91a-501bd70cc9a9" />
+
 
 
 Après avoir modifié l'adresse IP dans la configuration du DNS avec la commande "nanonamed.conf", j'ai réessayé de faire un ping vers Google et le serveur web, et le ping a abouti. Enfin, j'ai aussi testé avec la commande "dig google.com" à partir du PC de la direction ou de l'atelier, et en effet on a bien les informations supplémentaires telles que toutes les ip des serveurs de google.
