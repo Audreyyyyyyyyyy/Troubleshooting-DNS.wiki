@@ -9,6 +9,7 @@ Pour commencer,il faut démarrer le logiciel GNS3 dans la machine virtuelle
 <img width="779" height="545" alt="image" src="https://github.com/user-attachments/assets/74cdb5db-98b9-457a-9bba-cb7e2b75e525" />
 
 Ensuite, il faut tester si le pc de la direction et de l'atelier ont chacun des adresses ip fournit par le dhcp, avec la commande "ip a". 
+
 <img width="796" height="569" alt="image" src="https://github.com/user-attachments/assets/5197cec3-c723-4240-9dfe-1bd88c5116d8" />
 
 De plus, il faut lancer:
