@@ -69,5 +69,5 @@ Après avoir modifié l'adresse IP dans la configuration du DNS avec la commande
 ## 4. Proposition de solution
 La configuration du serveur DNS était donc la source du problème.
 Effectivement, j'ai dû accéder à la configuration et modifier la partie de l'adresse IP qui ne correspondait pas.
- * * Maintenant, lorsque je fais un ping vers www.google.com ou www.woodytoys.lab, ça marche bien.
- * * <img width="986" height="744" alt="image" src="https://github.com/user-attachments/assets/2e0f3736-f301-464e-ac88-da6c1b377d29" />
+Maintenant, lorsque je fais un ping vers www.google.com ou www.woodytoys.lab, ça marche bien.
+<img width="986" height="744" alt="image" src="https://github.com/user-attachments/assets/2e0f3736-f301-464e-ac88-da6c1b377d29" />
