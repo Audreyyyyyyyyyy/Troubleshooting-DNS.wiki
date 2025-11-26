@@ -12,8 +12,8 @@ Pour commencer,il faut démarrer le logiciel GNS3 dans la machine virtuelle.
 
 
 Ensuite, il faut lancer:
- * le serveur DHCP : "dhcpd -d" dans le répertoire /etc/dhcp/.
- * le résolveur DNS et SOA: "named -g" dans le répertoire /etc/bind/.
+ * le serveur DHCP : "dhcpd -d" 
+ * le résolveur DNS et SOA: "named -g" .
 
 On teste un ping vers www.google.com et wwww.woodytoys.lab à partir des PCs de la direction et de l'atelier, mais le ping échoue. 
 
@@ -61,7 +61,7 @@ Après avoir bien analysé la configuration du résolveur DNS, j'ai remarqué qu
 
 
 
-Après avoir modifié l'adresse IP dans la configuration du DNS avec la commande "nanonamed.conf", j'ai réessayé de faire un ping vers Google et le serveur web, et le ping a abouti. Enfin, j'ai aussi testé avec la commande "dig google.com" à partir du PC de la direction ou de l'atelier, et en effet on a bien les informations supplémentaires telles que toutes les ip des serveurs de google.
+Après avoir modifié l'adresse IP dans la configuration du DNS avec la commande "nano named.conf", j'ai réessayé de faire un ping vers Google et le serveur web, et le ping a abouti. Enfin, j'ai aussi testé avec la commande "dig google.com" à partir du PC de la direction ou de l'atelier, et en effet on a bien les informations supplémentaires telles que toutes les ip des serveurs de google.
 
 
 <img width="803" height="571" alt="image" src="https://github.com/user-attachments/assets/3895ceac-56a2-47e0-bff3-8bcda4680c47" />
