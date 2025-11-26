@@ -1,4 +1,4 @@
-#  Troubleshooting-DNS 
+#  Troubleshooting-DNS (situation 1)
 * Auteur(s) : Audrey Ravalison
 * Date : 25/11/25
 
