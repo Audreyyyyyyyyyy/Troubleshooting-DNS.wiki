@@ -1,12 +1,24 @@
 #  Troubleshooting-DNS 
 * Auteur(s) : Audrey Ravalison
 * Date : 25/11/25
-[text](url)
-
 
 ## 1. Bug Report
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
+Le directeur de Woodytoys se plaint de ne pas avoir accès à internet ni au service www.woodytoys.be 
 
+Pour commencer,il faut démarrer le logiciel GNS3 dans la machine virtuelle
+<img width="779" height="545" alt="image" src="https://github.com/user-attachments/assets/74cdb5db-98b9-457a-9bba-cb7e2b75e525" />
+
+Ensuite, il faut tester si le pc de la direction et de l'atelier ont chacun des adresses ip fournit par le dhcp, avec la commande ip a. 
+De plus, il faut lancer:
+*le serveur DHCP : "dhcpd -d" dans le répertoire /etc/dhcp/.
+*le résolveur DNS : "named -g" dans le répertoire /etc/bind/.
+
+ 
+
+Démarrer le logiciel GNS3 la VM fournie, en s'assurant que cette dernière dispose d'une connectivité Internet.
+Démarrer les deux postes clients et les deux serveurs.
+Sur le serveur DHCP : lancer la commande "dhcpd -d" dans le répertoire /etc/dhcp/.
+Sur le résolveur DNS : lancer la commande "named -g" dans le répertoire /etc/bind/.
 Il doit donc contenir les informations suivantes :
 
 * Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
