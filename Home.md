@@ -41,6 +41,7 @@ J'ai donc analysé la configuration DNS via la commande "nano named.conf"
  * ip a
  * dig
  * ping
+ * nano
 
 
 
