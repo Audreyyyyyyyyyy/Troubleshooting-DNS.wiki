@@ -8,53 +8,36 @@ Le directeur de Woodytoys se plaint de ne pas avoir accès à internet ni au ser
 Pour commencer,il faut démarrer le logiciel GNS3 dans la machine virtuelle
 <img width="779" height="545" alt="image" src="https://github.com/user-attachments/assets/74cdb5db-98b9-457a-9bba-cb7e2b75e525" />
 
-Ensuite, il faut tester si le pc de la direction et de l'atelier ont chacun des adresses ip fournit par le dhcp, avec la commande ip a. 
+Ensuite, il faut tester si le pc de la direction et de l'atelier ont chacun des adresses ip fournit par le dhcp, avec la commande "ip a". 
+<img width="796" height="569" alt="image" src="https://github.com/user-attachments/assets/5197cec3-c723-4240-9dfe-1bd88c5116d8" />
+
 De plus, il faut lancer:
 *le serveur DHCP : "dhcpd -d" dans le répertoire /etc/dhcp/.
-*le résolveur DNS : "named -g" dans le répertoire /etc/bind/.
+*le résolveur DNS et SOA: "named -g" dans le répertoire /etc/bind/.
 
- 
-
-Démarrer le logiciel GNS3 la VM fournie, en s'assurant que cette dernière dispose d'une connectivité Internet.
-Démarrer les deux postes clients et les deux serveurs.
-Sur le serveur DHCP : lancer la commande "dhcpd -d" dans le répertoire /etc/dhcp/.
-Sur le résolveur DNS : lancer la commande "named -g" dans le répertoire /etc/bind/.
-Il doit donc contenir les informations suivantes :
-
-* Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
-* Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug? Quels inputs?)
-* Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
-
+On test un ping vers www.google.com et wwww.woodytoys.lab à partir des pcs de la direction et de l'atelier, mais le ping échoue. 
 ## 2. Collecte des symptômes
-Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
+J'ai donc essayé de faire un ping 8.8.8.8 à partir d'un pc client, le ping est réussi, je constate donc que le problème ne vient pas du serveur DHCP.
+Quand j'essaie de faire un ping www.google.be ou www.woodytoys.lab, le ping échoue , ce qui nous montre que le problème vient du résolveur DNS.
+J'ai donc analysé la configuration DNS via la commande "nano named.conf"
 
-Dans ce rapport, pour chaque outil utilisé :
+J'ai utilisé wireshark 
+<img width="1875" height="759" alt="image" src="https://github.com/user-attachments/assets/cd115b96-5015-4891-b57d-cd1ab2a1c408" />
 
-* Nommez-le
-* Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres
-* Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
-* Donnez l'output obtenu (screenshot ou output textuel selon les circonstances)
-* Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
+On peut bien constaté qu'au numéro de trame 6, c'est marqué que la connection avec "www.google.com" est REFUSE
+En situation normale, il n'y a pas de ping refusé, comme sur la capture wireshark ci-dessous
+<img width="1800" height="513" alt="image" src="https://github.com/user-attachments/assets/8c05e1dd-871f-4736-ad72-17e3a9f623ec" />
 
 ### Liste des outils :
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
+*Wireshark
+*ip a
+*dig
+*ping
+*traceroute
 
-* Wireshark,
-* netstat,
-* les logs du/des services concernés
-Selon les cas, vous pourriez aussi utiliser :
-
-* ping,
-* traceroute,
-* ip a,
-* dig/nslookup,
-* affichage de fichiers systèmes,
-* nmap, ...
-
-Note : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.
 
 ## 3. Identification et description du problème
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
+Après avoir bien analyser la configuration du résolveur DNS, j'ai remarqué que l'adresse ip était différent de ce qu'il y a sur 
 
 Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
 Exemple fictif et non technique :
