@@ -34,7 +34,8 @@ On peut bien constater qu'au numéro de trame 6, il est marqué que la connexion
 En situation normale, il n'y a pas de ping refusé, comme sur la capture wireshark ci-dessous
 <img width="1800" height="513" alt="image" src="https://github.com/user-attachments/assets/8c05e1dd-871f-4736-ad72-17e3a9f623ec" />
 
-J'ai donc analysé la configuration DNS via la commande "nano named.conf"
+Avant de consulter le fichier named.conf, j’ai d’abord exécuté un ps -A afin de vérifier que le service named était bien actif sur le résolveur. Une fois confirmé que le processus tournait correctement, j’ai ensuite analysé la configuration avec la commande "nano named.conf" pour poursuivre le diagnostic. 
+
 
 ### Liste des outils :
  * Wireshark
@@ -42,6 +43,7 @@ J'ai donc analysé la configuration DNS via la commande "nano named.conf"
  * dig
  * ping
  * nano
+ * ps -A
 
 
 
@@ -49,8 +51,10 @@ J'ai donc analysé la configuration DNS via la commande "nano named.conf"
 
 Après avoir bien analysé la configuration du résolveur DNS, j'ai remarqué que l'adresse ip était différente de ce qu'il y a sur le réseau de woodytoys qui est 192.168.0.0/24, donc j'ai modifié l'adresse ip dans la configuration qui était 192.168.1.0/24
 
+
 <img width="828" height="578" alt="image" src="https://github.com/user-attachments/assets/09870e25-b34f-43b2-9abd-28ef33101569" />
 <img width="818" height="572" alt="image" src="https://github.com/user-attachments/assets/19e3f596-3364-4fd6-b91a-501bd70cc9a9" />
+
 
 Après avoir modifié l'adresse IP dans la configuration du DNS avec la commande "nanonamed.conf", j'ai réessayé de faire un ping vers Google et le serveur web, et le ping a abouti. Enfin, j'ai aussi testé avec la commande "dig google.com" à partir du PC de la direction ou de l'atelier, et en effet on a bien les informations supplémentaires telles que toutes les ip des serveurs de google.
 
