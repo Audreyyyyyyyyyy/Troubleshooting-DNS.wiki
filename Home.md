@@ -5,20 +5,27 @@
 ## 1. Bug Report
 Le directeur de Woodytoys se plaint de ne pas avoir accès à internet ni au service www.woodytoys.be 
 
-Pour commencer,il faut démarrer le logiciel GNS3 dans la machine virtuelle
-<img width="779" height="545" alt="image" src="https://github.com/user-attachments/assets/74cdb5db-98b9-457a-9bba-cb7e2b75e525" />
+Pour commencer,il faut démarrer le logiciel GNS3 dans la machine virtuelle.
 
-Ensuite, il faut tester si le pc de la direction et de l'atelier ont chacun des adresses ip fournit par le dhcp, avec la commande "ip a". 
 
-<img width="796" height="569" alt="image" src="https://github.com/user-attachments/assets/5197cec3-c723-4240-9dfe-1bd88c5116d8" />
 
-De plus, il faut lancer:
+
+Ensuite, il faut lancer:
  * le serveur DHCP : "dhcpd -d" dans le répertoire /etc/dhcp/.
  * le résolveur DNS et SOA: "named -g" dans le répertoire /etc/bind/.
 
 On teste un ping vers www.google.com et wwww.woodytoys.lab à partir des PCs de la direction et de l'atelier, mais le ping échoue. 
+
+
 ## 2. Collecte des symptômes
-J'ai donc essayé de faire un ping 8.8.8.8 à partir d'un PC client, le ping est réussi, je constate donc que le problème ne vient pas du serveur DHCP.
+
+<img width="779" height="545" alt="image" src="https://github.com/user-attachments/assets/74cdb5db-98b9-457a-9bba-cb7e2b75e525" />
+
+Pour commencer, il faut tester si le pc de la direction et de l'atelier ont chacun des adresses ip fournit par le dhcp, avec la commande "ip a". 
+
+<img width="796" height="569" alt="image" src="https://github.com/user-attachments/assets/5197cec3-c723-4240-9dfe-1bd88c5116d8" />
+
+Ensuite, j'ai essayé de faire un ping 8.8.8.8 à partir d'un PC client, le ping est réussi, je constate donc que le problème ne vient pas du serveur DHCP.
 Lorsque je tente de faire un ping sur www.google.be ou www.woodytoys.lab, le ping échoue, ce qui indique que le problème est dû au résolveur DNS.
 J'ai donc analysé la configuration DNS via la commande "nano named.conf"
 
@@ -38,7 +45,9 @@ En situation normale, il n'y a pas de ping refusé, comme sur la capture wiresha
 
 
 ## 3. Identification et description du problème
+
 Après avoir bien analysé la configuration du résolveur DNS, j'ai remarqué que l'adresse ip était différente de ce qu'il y a sur le réseau de woodytoys qui est 192.168.0.0/24, donc j'ai modifié l'adresse ip dans la configuration qui était 192.168.1.0/24
+
 <img width="828" height="578" alt="image" src="https://github.com/user-attachments/assets/09870e25-b34f-43b2-9abd-28ef33101569" />
 <img width="818" height="572" alt="image" src="https://github.com/user-attachments/assets/19e3f596-3364-4fd6-b91a-501bd70cc9a9" />
 
