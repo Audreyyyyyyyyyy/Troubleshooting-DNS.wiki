@@ -12,8 +12,8 @@ Ensuite, il faut tester si le pc de la direction et de l'atelier ont chacun des 
 <img width="796" height="569" alt="image" src="https://github.com/user-attachments/assets/5197cec3-c723-4240-9dfe-1bd88c5116d8" />
 
 De plus, il faut lancer:
-*le serveur DHCP : "dhcpd -d" dans le répertoire /etc/dhcp/.
-*le résolveur DNS et SOA: "named -g" dans le répertoire /etc/bind/.
+ * le serveur DHCP : "dhcpd -d" dans le répertoire /etc/dhcp/.
+ * le résolveur DNS et SOA: "named -g" dans le répertoire /etc/bind/.
 
 On test un ping vers www.google.com et wwww.woodytoys.lab à partir des pcs de la direction et de l'atelier, mais le ping échoue. 
 ## 2. Collecte des symptômes
