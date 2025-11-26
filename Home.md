@@ -41,19 +41,13 @@ Après avoir bien analyser la configuration du résolveur DNS, j'ai remarqué qu
 <img width="828" height="578" alt="image" src="https://github.com/user-attachments/assets/09870e25-b34f-43b2-9abd-28ef33101569" />
 <img width="818" height="572" alt="image" src="https://github.com/user-attachments/assets/19e3f596-3364-4fd6-b91a-501bd70cc9a9" />
 
+Après avoir modifier l'adresse ip dans la configuration du DNS avec la commande "named.conf", j'ai réessayé de faire un ping vers google et le serveur web et le ping aboutit. Enfin, j'ai aussi testé avec la commande "dig google.com" à partir du pc de la direction ou de l'atelier, et en effet on a bien les informations supplémentaires telles que toutes les ip des serveur de google.
 
-Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
-Exemple fictif et non technique :
 
-* Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.
-* J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-* Hypothèse : mon fils a mangé le chocolat.
-Ici, le lien entre l'indice observé et l'hypothèse est assez évident.
-Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
+<img width="803" height="571" alt="image" src="https://github.com/user-attachments/assets/3895ceac-56a2-47e0-bff3-8bcda4680c47" />
+
 ## 4. Proposition de solution
-Une fois le problème identifié, il faut le corriger.
-
-* Expliquez les changements effectués pour rétablir l'état attendu du système.
-* Validez votre résolution :
- * * donnez les commandes à utiliser pour prouver que le bug est résolu.
- * * montrer une preuve (screenshot) que c'est bien le cas
+Le problème était donc bien dans la configuration du serveur DNS 
+En effet, j'ai dû accéder à la configuration et j'ai changé la partie de l'adresse ip qui n'était pas correct.
+ * * Maintenant quand je fais un ping www.google.com ou ping www.woodytoys.lab, ça fonctionne .
+ * * <img width="986" height="744" alt="image" src="https://github.com/user-attachments/assets/2e0f3736-f301-464e-ac88-da6c1b377d29" />
