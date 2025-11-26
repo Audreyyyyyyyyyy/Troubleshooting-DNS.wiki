@@ -37,7 +37,10 @@ En situation normale, il n'y a pas de ping refusé, comme sur la capture wiresha
 
 
 ## 3. Identification et description du problème
-Après avoir bien analyser la configuration du résolveur DNS, j'ai remarqué que l'adresse ip était différent de ce qu'il y a sur 
+Après avoir bien analyser la configuration du résolveur DNS, j'ai remarqué que l'adresse ip était différent de ce qu'il y a sur le réseau de woodytoys qui est 192.168.0.0/24, donc j'ai modifié l'adresse ip dans la configuration qui était 192.168.1.0/24
+<img width="828" height="578" alt="image" src="https://github.com/user-attachments/assets/09870e25-b34f-43b2-9abd-28ef33101569" />
+<img width="818" height="572" alt="image" src="https://github.com/user-attachments/assets/19e3f596-3364-4fd6-b91a-501bd70cc9a9" />
+
 
 Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
 Exemple fictif et non technique :
